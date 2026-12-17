@@ -48,8 +48,14 @@ void Coord3D::normalize()
 }
 // FUNCTION: BFME2 0x0000360C size=95 name=?crossProduct@Coord3D@@SAXPBV1@0PAV1@@Z evidence=N:ledger tier=B hypothesis:mm1-gap-unit
 // FUNCTION: BFME2 0x0000366B size=18 name=?zero@Coord3D@@QAEXXZ evidence=N:ledger tier=B hypothesis:mm1-gap-unit
+// Retail keeps an uncalled out-of-line copy of the header inline; taking its address emits it.
+void (Coord3D::*Coord3DZero)() = &Coord3D::zero;
 // FUNCTION: BFME2 0x0000367D size=49 name=?sub@Coord3D@@QAEXPBUCoord3DBase@@@Z evidence=N:ledger tier=B hypothesis:mm1-gap-unit
+// Retail keeps an uncalled out-of-line copy of the header inline; taking its address emits it.
+void (Coord3D::*Coord3DSub)(const Coord3DBase *) = &Coord3D::sub;
 // FUNCTION: BFME2 0x000036AE size=35 name=?set@Coord3D@@QAEXMMM@Z evidence=N:ledger tier=B hypothesis:mm1-gap-unit
+// Retail keeps an uncalled out-of-line copy of the header inline; taking its address emits it.
+void (Coord3D::*Coord3DSet)(float, float, float) = &Coord3D::set;
 // FUNCTION: BFME2 0x000036D1 size=49 name=?scale@Coord3D@@QAEXM@Z evidence=N:ledger tier=B hypothesis:mm1-gap-unit
 // FUNCTION: BFME2 0x0000373B size=26 name=??0Coord2D@@QAE@HH@Z evidence=N:ledger tier=B hypothesis:mm1-gap-unit
 // FUNCTION: BFME2 0x00003755 size=53 name=?length@Coord2D@@QBEMXZ evidence=N:ledger tier=B hypothesis:mm1-gap-unit
